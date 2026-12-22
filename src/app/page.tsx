@@ -21,6 +21,7 @@ import {
 import CopyEmailButton from "@/components/CopyEmailButton";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
 import TerminalHero from "@/components/TerminalHero";
+import SpotlightCard from "@/components/SpotlightCard";
 
 const automationIcons: Record<AutomationItem["icon"], React.ReactNode> = {
   printer: <Printer className="h-5 w-5 text-emerald-400" />,
@@ -135,7 +136,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Bento Featured Projects */}
+        {/* Bento Featured Projects with Spotlight */}
         <section
           id="projects"
           className="scroll-mt-24 border-t border-zinc-800/80 py-20"
@@ -157,96 +158,100 @@ export default function Home() {
               const isFlagship = index === 0;
 
               return (
-                <article
+                <SpotlightCard
                   key={project.id}
-                  className={`group flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-800/90 bg-zinc-900/40 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/40 hover:shadow-[0_0_30px_-10px_rgba(16,185,129,0.25)] ${
-                    isFlagship ? "md:col-span-2 md:flex-row" : ""
-                  }`}
+                  className={`group ${isFlagship ? "md:col-span-2" : ""}`}
                 >
-                  {/* Visual Banner */}
                   <div
-                    className={`flex items-center justify-center border-zinc-800/80 bg-gradient-to-br from-emerald-500/10 via-zinc-950 to-zinc-950 ${
-                      isFlagship
-                        ? "border-b p-10 md:w-2/5 md:border-b-0 md:border-r"
-                        : "h-36 border-b"
+                    className={`flex w-full flex-col justify-between ${
+                      isFlagship ? "md:flex-row" : ""
                     }`}
                   >
-                    <div className="rounded-2xl border border-emerald-500/20 bg-zinc-950/90 p-4 shadow-xl transition duration-300 group-hover:scale-110 group-hover:border-emerald-400/50">
-                      {icon}
+                    {/* Visual Banner */}
+                    <div
+                      className={`flex items-center justify-center border-zinc-800/80 bg-gradient-to-br from-emerald-500/10 via-zinc-950/80 to-zinc-950/80 ${
+                        isFlagship
+                          ? "border-b p-10 md:w-2/5 md:border-b-0 md:border-r"
+                          : "h-36 border-b"
+                      }`}
+                    >
+                      <div className="rounded-2xl border border-emerald-500/20 bg-zinc-950/90 p-4 shadow-xl transition duration-300 group-hover:scale-110 group-hover:border-emerald-400/50">
+                        {icon}
+                      </div>
+                    </div>
+
+                    {/* Content */}
+                    <div className="flex flex-1 flex-col justify-between p-6">
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <h3 className="text-xl font-bold text-white transition group-hover:text-emerald-400">
+                            {project.title}
+                          </h3>
+                          {isFlagship && (
+                            <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+                              Flagship
+                            </span>
+                          )}
+                        </div>
+
+                        <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
+                          {project.description}
+                        </p>
+
+                        <p className="mt-4 rounded-xl border border-zinc-800 bg-black/40 p-3.5 text-xs leading-relaxed text-zinc-300">
+                          <span className="font-mono font-semibold text-emerald-400">
+                            // highlight:{" "}
+                          </span>
+                          {project.highlight}
+                        </p>
+                      </div>
+
+                      <div className="mt-6">
+                        <div className="flex flex-wrap gap-1.5">
+                          {project.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-0.5 font-mono text-[11px] text-zinc-300"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div className="mt-4 flex items-center gap-5 border-t border-zinc-800/80 pt-4 text-sm">
+                          {project.githubUrl && (
+                            <a
+                              href={project.githubUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1.5 font-medium text-zinc-300 transition hover:text-emerald-400"
+                            >
+                              <GithubIcon className="h-4 w-4" />
+                              Source Code
+                            </a>
+                          )}
+                          {project.liveUrl && (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1.5 font-medium text-emerald-400 transition hover:text-emerald-300"
+                            >
+                              <ExternalLink className="h-4 w-4" />
+                              Live Demo
+                            </a>
+                          )}
+                        </div>
+                      </div>
                     </div>
                   </div>
-
-                  {/* Content */}
-                  <div className="flex flex-1 flex-col justify-between p-6">
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <h3 className="text-xl font-bold text-white transition group-hover:text-emerald-400">
-                          {project.title}
-                        </h3>
-                        {isFlagship && (
-                          <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
-                            Flagship
-                          </span>
-                        )}
-                      </div>
-
-                      <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
-                        {project.description}
-                      </p>
-
-                      <p className="mt-4 rounded-xl border border-zinc-800 bg-black/40 p-3.5 text-xs leading-relaxed text-zinc-300">
-                        <span className="font-mono font-semibold text-emerald-400">
-                          // highlight:{" "}
-                        </span>
-                        {project.highlight}
-                      </p>
-                    </div>
-
-                    <div className="mt-6">
-                      <div className="flex flex-wrap gap-1.5">
-                        {project.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-0.5 font-mono text-[11px] text-zinc-300"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-
-                      <div className="mt-4 flex items-center gap-5 border-t border-zinc-800/80 pt-4 text-sm">
-                        {project.githubUrl && (
-                          <a
-                            href={project.githubUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 font-medium text-zinc-300 transition hover:text-emerald-400"
-                          >
-                            <GithubIcon className="h-4 w-4" />
-                            Source Code
-                          </a>
-                        )}
-                        {project.liveUrl && (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 font-medium text-emerald-400 transition hover:text-emerald-300"
-                          >
-                            <ExternalLink className="h-4 w-4" />
-                            Live Demo
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </article>
+                </SpotlightCard>
               );
             })}
           </div>
         </section>
 
-        {/* Automation & Scripting Corner */}
+        {/* Automation & Scripting Corner with Spotlight */}
         <section
           id="automation"
           className="scroll-mt-24 border-t border-zinc-800/80 py-20"
@@ -260,21 +265,20 @@ export default function Home() {
 
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {AUTOMATION_TOOLS.map((item) => (
-              <div
-                key={item.id}
-                className="group rounded-2xl border border-zinc-800/90 bg-zinc-900/40 p-6 transition duration-300 hover:-translate-y-1 hover:border-emerald-500/40"
-              >
-                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-950 transition group-hover:border-emerald-500/40">
-                  {automationIcons[item.icon]}
+              <SpotlightCard key={item.id} className="group">
+                <div className="p-6">
+                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-950 transition group-hover:border-emerald-500/40">
+                    {automationIcons[item.icon]}
+                  </div>
+                  <h3 className="font-semibold text-white">{item.title}</h3>
+                  <p className="mt-1 font-mono text-xs text-emerald-400">
+                    {item.tech}
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+                    {item.description}
+                  </p>
                 </div>
-                <h3 className="font-semibold text-white">{item.title}</h3>
-                <p className="mt-1 font-mono text-xs text-emerald-400">
-                  {item.tech}
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-                  {item.description}
-                </p>
-              </div>
+              </SpotlightCard>
             ))}
           </div>
         </section>
