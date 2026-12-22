@@ -20,6 +20,7 @@ import {
 } from "@/data/projects";
 import CopyEmailButton from "@/components/CopyEmailButton";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
+import TerminalHero from "@/components/TerminalHero";
 
 const automationIcons: Record<AutomationItem["icon"], React.ReactNode> = {
   printer: <Printer className="h-5 w-5 text-emerald-400" />,
@@ -36,14 +37,14 @@ const projectIcons: Record<string, React.ReactNode> = {
 export default function Home() {
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#050507] text-zinc-100 selection:bg-emerald-500/30 selection:text-emerald-200">
-      {/* Terminal Grid & Subtle Emerald Glow */}
+      {/* Terminal Grid & Breathing Emerald Glow */}
       <div className="bg-terminal-grid pointer-events-none fixed inset-0 -z-10" />
-      <div className="pointer-events-none fixed -top-40 left-1/2 -z-10 h-[480px] w-[780px] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-[140px]" />
+      <div className="animate-glow-breathe pointer-events-none fixed -top-40 left-1/2 -z-10 h-[480px] w-[780px] rounded-full bg-emerald-500/15 blur-[140px]" />
 
       {/* Floating Navbar with h_ Brand Mark */}
       <header className="sticky top-4 z-50 mx-auto max-w-5xl px-4">
         <div className="flex items-center justify-between rounded-2xl border border-zinc-800/80 bg-[#09090b]/85 px-5 py-3 shadow-2xl shadow-black/60 backdrop-blur-xl">
-          <a href="#" className="flex items-center gap-2.5 group">
+          <a href="#" className="group flex items-center gap-2.5">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/50 bg-zinc-950 font-mono text-sm font-bold text-emerald-400 shadow-[0_0_15px_-3px_rgba(16,185,129,0.4)] transition group-hover:border-emerald-400">
               h_
             </span>
@@ -91,29 +92,29 @@ export default function Home() {
       </header>
 
       <main className="mx-auto max-w-5xl px-6">
-        {/* Hero Split: Strong Brand Copy + Ubuntu Terminal */}
+        {/* Hero Split: Strong Brand Copy + Live Animated Terminal */}
         <section className="grid items-center gap-12 py-20 lg:grid-cols-12 lg:py-28">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 font-mono text-xs text-emerald-300">
+            <div className="animate-fade-in-up inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 font-mono text-xs text-emerald-300">
               <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#10b981]" />
               Haim · Fullstack, Mobile &amp; Automation
             </div>
 
-            <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
+            <h1 className="animate-delay-150 mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
               Code that ships.
               <br />
               <span className="text-emerald-400">Scripts that kill</span> manual
               work.
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+            <p className="animate-delay-150 mt-5 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
               {SITE_INFO.tagline}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="animate-delay-300 mt-8 flex flex-wrap items-center gap-4">
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-zinc-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400"
+                className="group inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-zinc-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400 hover:shadow-emerald-400/30"
               >
                 Explore Projects
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -129,73 +130,8 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Ubuntu Terminal Card */}
-          <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-[#09090b]/95 shadow-2xl shadow-black/70">
-              <div className="flex items-center justify-between border-b border-zinc-800 bg-zinc-900/80 px-4 py-3">
-                <div className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/80" />
-                </div>
-                <span className="font-mono text-xs text-zinc-500">
-                  haim@ubuntu: ~/haim-dev
-                </span>
-              </div>
-              <div className="space-y-3 p-5 font-mono text-xs leading-relaxed sm:text-sm">
-                <p>
-                  <span className="text-emerald-400">➜</span>{" "}
-                  <span className="text-zinc-500">~</span> whoami
-                </p>
-                <p className="text-zinc-200">
-                  Haim — Fullstack &amp; Mobile Developer
-                </p>
-
-                <p className="pt-1">
-                  <span className="text-emerald-400">➜</span>{" "}
-                  <span className="text-zinc-500">~</span> cat stack.json
-                </p>
-                <div className="rounded-xl border border-zinc-800/80 bg-black/50 p-3.5 text-zinc-300">
-                  <p>
-                    <span className="text-emerald-400">&quot;web&quot;</span>:{" "}
-                    <span className="text-zinc-300">
-                      [&quot;Next.js&quot;, &quot;TS&quot;]
-                    </span>
-                    ,
-                  </p>
-                  <p>
-                    <span className="text-emerald-400">&quot;mobile&quot;</span>
-                    :{" "}
-                    <span className="text-zinc-300">
-                      [&quot;React Native&quot;, &quot;Expo&quot;]
-                    </span>
-                    ,
-                  </p>
-                  <p>
-                    <span className="text-emerald-400">
-                      &quot;backend&quot;
-                    </span>
-                    :{" "}
-                    <span className="text-zinc-300">
-                      [&quot;Node.js&quot;, &quot;FastAPI&quot;]
-                    </span>
-                    ,
-                  </p>
-                  <p>
-                    <span className="text-emerald-400">&quot;ops&quot;</span>:{" "}
-                    <span className="text-zinc-300">
-                      [&quot;Linux&quot;, &quot;Bash&quot;, &quot;PS1&quot;]
-                    </span>
-                  </p>
-                </div>
-
-                <p className="pt-1">
-                  <span className="text-emerald-400">➜</span>{" "}
-                  <span className="text-zinc-500">~</span>{" "}
-                  <span className="inline-block h-4 w-2 animate-pulse bg-emerald-400 align-middle" />
-                </p>
-              </div>
-            </div>
+          <div className="animate-delay-300 lg:col-span-5">
+            <TerminalHero />
           </div>
         </section>
 
