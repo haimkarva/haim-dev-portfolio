@@ -4,18 +4,18 @@ html {
   scroll-behavior: smooth;
 }
 
-.bg-cyber-grid {
+.bg-terminal-grid {
   background-image:
-    linear-gradient(to right, rgba(99, 102, 241, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(99, 102, 241, 0.07) 1px, transparent 1px);
-  background-size: 40px 40px;
+    linear-gradient(to right, rgba(16, 185, 129, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
   mask-image: radial-gradient(
-    ellipse 80% 60% at 50% 0%,
+    ellipse 80% 55% at 50% 0%,
     #000 50%,
     transparent 100%
   );
   -webkit-mask-image: radial-gradient(
-    ellipse 80% 60% at 50% 0%,
+    ellipse 80% 55% at 50% 0%,
     #000 50%,
     transparent 100%
   );
