@@ -36,13 +36,12 @@ export const SITE_INFO = {
 export const FEATURED_PROJECTS: Project[] = [
     {
         id: "shift-salary-tracker",
-        title: "Shift & Salary Tracker",
+        title: "ShiftTrack - Hours & Pay",
         description:
-            "Android mobile app for managing work shifts and calculating salaries in real time.",
+            "Track a shift as it happens, see earnings update in real time and export a monthly pay summary as a PDF.",
         highlight:
-            "Full RTL & Dark Mode support, SafeAreaView handling on Android, real-time wage calculations, and Google Play closed testing.",
+            "The pay breakdown separates regular hours, overtime and night premiums, even when a shift crosses midnight.",
         tags: ["React Native", "Expo", "TypeScript", "RTL", "Dark Mode"],
-        githubUrl: "https://github.com/your-username/shift-tracker",
     },
     {
         id: "spiral-splitter",

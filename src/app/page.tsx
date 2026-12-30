@@ -1,4 +1,7 @@
+import Link from "next/link";
+import ShiftTrackPreview from "@/components/ShiftTrackPreview";
 import {
+  Menu,
   Mail,
   ExternalLink,
   Download,
@@ -6,7 +9,6 @@ import {
   Table,
   Terminal,
   Code2,
-  Smartphone,
   Server,
   Wallet,
   ArrowUpRight,
@@ -18,10 +20,13 @@ import {
   TECH_STACK,
   type AutomationItem,
 } from "@/data/projects";
+import MobileNavigation from "@/components/MobileNavigation";
 import CopyEmailButton from "@/components/CopyEmailButton";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
 import TerminalHero from "@/components/TerminalHero";
 import SpotlightCard from "@/components/SpotlightCard";
+
+const sections = ["Projects", "Automation", "Stack", "Contact"];
 
 const automationIcons: Record<AutomationItem["icon"], React.ReactNode> = {
   printer: <Printer className="h-5 w-5 text-emerald-400" />,
@@ -30,7 +35,6 @@ const automationIcons: Record<AutomationItem["icon"], React.ReactNode> = {
 };
 
 const projectIcons: Record<string, React.ReactNode> = {
-  "shift-salary-tracker": <Smartphone className="h-8 w-8 text-emerald-400" />,
   "spiral-splitter": <Server className="h-8 w-8 text-emerald-400" />,
   "expense-revenue-api": <Wallet className="h-8 w-8 text-emerald-400" />,
 };
@@ -44,7 +48,7 @@ export default function Home() {
 
       {/* Floating Navbar with h_ Brand Mark */}
       <header className="sticky top-4 z-50 mx-auto max-w-5xl px-4">
-        <div className="flex items-center justify-between rounded-2xl border border-zinc-800/80 bg-[#09090b]/85 px-5 py-3 shadow-2xl shadow-black/60 backdrop-blur-xl">
+        <div className="flex items-center justify-between rounded-2xl border border-zinc-800/80 bg-[#09090b]/85 px-2 py-2 sm:px-5 sm:py-3 shadow-2xl shadow-black/60 backdrop-blur-xl">
           <a href="#" className="group flex items-center gap-2.5">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/50 bg-zinc-950 font-mono text-sm font-bold text-emerald-400 shadow-[0_0_15px_-3px_rgba(16,185,129,0.4)] transition group-hover:border-emerald-400">
               h_
@@ -54,28 +58,21 @@ export default function Home() {
             </span>
           </a>
 
-          <nav className="hidden items-center gap-6 text-sm text-zinc-400 sm:flex">
-            <a href="#projects" className="transition hover:text-emerald-400">
-              Projects
-            </a>
-            <a href="#automation" className="transition hover:text-emerald-400">
-              Automation
-            </a>
-            <a href="#stack" className="transition hover:text-emerald-400">
-              Stack
-            </a>
-            <a href="#contact" className="transition hover:text-emerald-400">
-              Contact
-            </a>
+          <nav aria-label="Main" className="hidden items-center gap-6 text-sm text-zinc-400 sm:flex">
+            {sections.map((label) => (
+              <a key={label} href={`#${label.toLowerCase()}`} className="transition hover:text-emerald-400">
+                {label}
+              </a>
+            ))}
           </nav>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center sm:gap-1.5">
             <a
               href={SITE_INFO.github}
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
-              className="rounded-lg p-2 text-zinc-400 transition hover:bg-zinc-800/80 hover:text-emerald-400"
+              className="rounded-lg p-3 sm:p-2 text-zinc-400 transition hover:bg-zinc-800/80 hover:text-emerald-400"
             >
               <GithubIcon className="h-4 w-4" />
             </a>
@@ -84,10 +81,19 @@ export default function Home() {
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
-              className="rounded-lg p-2 text-zinc-400 transition hover:bg-zinc-800/80 hover:text-emerald-400"
+              className="rounded-lg p-3 sm:p-2 text-zinc-400 transition hover:bg-zinc-800/80 hover:text-emerald-400"
             >
               <LinkedinIcon className="h-4 w-4" />
             </a>
+            <button
+              type="button"
+              popoverTarget="mobile-navigation"
+              aria-label="Navigation menu"
+              className="grid size-11 place-items-center rounded-xl text-emerald-400 hover:bg-emerald-400/10 sm:hidden"
+            >
+              <Menu aria-hidden className="size-5" />
+            </button>
+            <MobileNavigation sections={sections} />
           </div>
         </div>
       </header>
@@ -151,11 +157,11 @@ export default function Home() {
           </div>
 
           <div className="grid gap-6 md:grid-cols-2">
-            {FEATURED_PROJECTS.map((project, index) => {
+            {FEATURED_PROJECTS.map((project) => {
               const icon = projectIcons[project.id] ?? (
                 <Code2 className="h-8 w-8 text-emerald-400" />
               );
-              const isFlagship = index === 0;
+              const isFlagship = project.id === "shift-salary-tracker";
 
               return (
                 <SpotlightCard
@@ -167,23 +173,20 @@ export default function Home() {
                       isFlagship ? "md:flex-row" : ""
                     }`}
                   >
-                    {/* Visual Banner */}
-                    <div
-                      className={`flex items-center justify-center border-zinc-800/80 bg-gradient-to-br from-emerald-500/10 via-zinc-950/80 to-zinc-950/80 ${
-                        isFlagship
-                          ? "border-b p-10 md:w-2/5 md:border-b-0 md:border-r"
-                          : "h-36 border-b"
-                      }`}
-                    >
-                      <div className="rounded-2xl border border-emerald-500/20 bg-zinc-950/90 p-4 shadow-xl transition duration-300 group-hover:scale-110 group-hover:border-emerald-400/50">
-                        {icon}
+                    {isFlagship ? (
+                      <ShiftTrackPreview />
+                    ) : (
+                      <div className="flex h-36 items-center justify-center border-b border-zinc-800/80 bg-gradient-to-br from-emerald-500/10 via-zinc-950/80 to-zinc-950/80">
+                        <div className="rounded-2xl border border-emerald-500/20 bg-zinc-950/90 p-4 shadow-xl transition duration-300 group-hover:scale-110 group-hover:border-emerald-400/50">
+                          {icon}
+                        </div>
                       </div>
-                    </div>
+                    )}
 
                     {/* Content */}
                     <div className="flex flex-1 flex-col justify-between p-6">
                       <div>
-                        <div className="flex items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
                           <h3 className="text-xl font-bold text-white transition group-hover:text-emerald-400">
                             {project.title}
                           </h3>
@@ -200,7 +203,7 @@ export default function Home() {
 
                         <p className="mt-4 rounded-xl border border-zinc-800 bg-black/40 p-3.5 text-xs leading-relaxed text-zinc-300">
                           <span className="font-mono font-semibold text-emerald-400">
-                            // highlight:{" "}
+                            {"// highlight: "}
                           </span>
                           {project.highlight}
                         </p>
@@ -218,7 +221,20 @@ export default function Home() {
                           ))}
                         </div>
 
-                        <div className="mt-4 flex items-center gap-5 border-t border-zinc-800/80 pt-4 text-sm">
+                        <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-zinc-800/80 pt-4 text-sm">
+                          {isFlagship && (
+                            <span className="inline-flex items-center gap-2 text-xs text-zinc-300">
+                              <span className="rounded-full bg-sky-400/10 px-2.5 py-1 font-mono text-sky-300">
+                                Closed Testing
+                              </span>
+                              Google Play
+                            </span>
+                          )}
+                          {isFlagship && (
+                            <Link href="/projects/shifttrack" className="inline-flex items-center gap-1.5 font-semibold text-emerald-400 hover:text-emerald-300">
+                              View Project <ArrowUpRight size={16} />
+                            </Link>
+                          )}
                           {project.githubUrl && (
                             <a
                               href={project.githubUrl}
